@@ -1,0 +1,103 @@
+name: Build and submit ZipCI sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Submit the reviewed sources to ppa:vladtemian/zipci
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zipci-launchpad
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'vtemian/zipci-builder' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -I release.py check
+      - run: python3 -B test_release.py
+
+  build:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        series: [jammy, noble, resolute]
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    container: ubuntu:${{ matrix.series }}
+    timeout-minutes: 40
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      SERIES: ${{ matrix.series }}
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - name: Install build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(dpkg --print-architecture)" = "$ARCH"
+          suffix=-1.91
+          if [[ "$SERIES" == resolute ]]; then suffix=; fi
+          apt-get -o Acquire::Retries=3 update
+          apt-get install -y --no-install-recommends build-essential debhelper fakeroot \
+            git openssh-client curl ca-certificates python3 xz-utils util-linux "cargo$suffix" "rustc$suffix"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Fetch and authenticate the unsigned release
+        run: python3 -I release.py fetch sources
+      - name: Rebuild, test and inspect the native package
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cp -R "sources/$SERIES" "$work/input"
+          cp build.sh "$work/"
+          chown -R nobody:nogroup "$work"
+          cd "$work"
+          runuser -u nobody -- env -i HOME="$work" PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+            bash build.sh "$SERIES" "$ARCH"
+
+  sign:
+    needs: build
+    if: >-
+      needs.build.result == 'success' &&
+      github.repository == 'vtemian/zipci-builder' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install signing tools
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get install -y --no-install-recommends devscripts dput-ng gnupg
+      # Never consume files from a job that runs the supplied source code.
+      - name: Fetch and independently verify the same 13 files
+        run: python3 -I release.py fetch sources
+      - name: Sign the source packages in an ephemeral keyring
+        env:
+          PUBLISH: ${{ inputs.publish }}
+          ZIPCI_PGP_KEY: ${{ inputs.publish && secrets.ZIPCI_PGP_KEY || '' }}
+          ZIPCI_GPG_PASSPHRASE: ${{ inputs.publish && secrets.ZIPCI_GPG_PASSPHRASE || '' }}
+        run: bash sign.sh
+      - name: Verify the signatures and simulate all uploads
+        run: bash submit.sh simulate
+      - name: Submit the signed sources to Launchpad
+        if: inputs.publish
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: bash submit.sh publish

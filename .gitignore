@@ -1,0 +1,9 @@
+/sources/
+/signer.gpg
+/__pycache__/
+/.venv/
+*.deb
+*.dsc
+*.changes
+*.buildinfo
+*.tar.xz
