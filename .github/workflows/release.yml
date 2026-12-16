@@ -8,6 +8,12 @@ on:
         type: boolean
         default: false
         required: true
+      series:
+        description: Upload all series or retry one missing Ubuntu release
+        type: choice
+        options: [all, jammy, noble, resolute]
+        default: all
+        required: true
 
 permissions:
   contents: read
@@ -97,6 +103,7 @@ jobs:
         if: inputs.publish
         env:
           PUBLISH: ${{ inputs.publish }}
+          UPLOAD_SERIES: ${{ inputs.series }}
         uses: ./.github/actions/builder
         with:
           phase: publish

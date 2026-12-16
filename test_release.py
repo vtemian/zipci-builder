@@ -171,5 +171,41 @@ class ReleaseTest(unittest.TestCase):
                 release.fetch(self.root / "bad", self.spec)
 
 
+class SubmissionTests(unittest.TestCase):
+    def test_partial_retry_checks_all_signatures_and_only_sends_selected_series(self):
+        script = Path(__file__).resolve().with_name("submit.sh")
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            sample(root / "sources")
+            for name in ("gpg", "gpgconf", "gpgv", "dput"):
+                program = root / name
+                program.write_text('#!/bin/sh\nprintf "%s %s\\n" "$0" "$*"\n')
+                program.chmod(0o700)
+            for mode, series, targets in (
+                ("simulate", "resolute", list(release.UBUNTU)),
+                ("publish", "all", list(release.UBUNTU)),
+                ("publish", "jammy", ["jammy"]),
+                ("publish", "noble", ["noble"]),
+                ("publish", "resolute", ["resolute"]),
+                ("publish", "jammy noble", []),
+                ("publish", "", []),
+            ):
+                with self.subTest(mode=mode, series=series):
+                    env = dict(PATH=f"{root}:/usr/bin:/bin", GITHUB_REF="refs/heads/main",
+                               GITHUB_EVENT_NAME="workflow_dispatch", PUBLISH="true",
+                               GITHUB_REPOSITORY="vtemian/zipci-builder", UPLOAD_SERIES=series)
+                    proc = subprocess.run(["bash", script, mode], cwd=root, env=env,
+                                          capture_output=True, text=True)
+                    self.assertEqual(proc.returncode, 0 if targets else 2, proc.stderr)
+                    self.assertEqual(proc.stdout.count("/gpgv "), 9 if targets else 0)
+                    uploads = [s.split("/dput ", 1)[1] for s in proc.stdout.splitlines()
+                               if "/dput " in s]
+                    prefix = "--simulate " if mode == "simulate" else ""
+                    self.assertCountEqual(uploads, [
+                        f"{prefix}ppa:vladtemian/zipci ./{release.filenames(VERSION, 1, t)[-1]}"
+                        for t in targets
+                    ])
+
+
 if __name__ == "__main__":
     unittest.main()

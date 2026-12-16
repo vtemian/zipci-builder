@@ -34,4 +34,8 @@ For publication, protect the builder’s `main` branch and limit workflow access
 
 Live signing verifies the registered public fingerprint `E899466710816ADD2B3CC9E894172BDA759DCE52`. Review the successful dry run, then dispatch the same reviewed revision with **publish** checked. The signing step alone gets the secrets. It destroys its temporary keyring before verification and submission. A successful upload confirms submission only. Check Launchpad acceptance, build logs and publication for each series and architecture before announcing availability.
 
+### Recover a partial upload
+
+First check the [PPA records](https://launchpad.net/~vladtemian/+archive/ubuntu/zipci/+packages) and the submission log. A pending source has already arrived. If one series is missing and its changes file never uploaded, run the workflow with the same pins and select just that series for publication. The default `all` is for a new release. Each run still builds all six packages, verifies every signature and simulates all three uploads.
+
 [MIT license](LICENSE)
