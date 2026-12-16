@@ -2,6 +2,8 @@
 
 This repository verifies the [ZipCI source release](https://github.com/vtemian/zipci/releases), tests the Ubuntu packages and submits signed source to [ppa:vladtemian/zipci](https://launchpad.net/~vladtemian/+archive/ubuntu/zipci). The [manual workflow](.github/workflows/release.yml) runs only on `main` in `vtemian/zipci-builder`.
 
+The workflow only selects actions. The [local action](.github/actions/builder/action.yml) passes a phase name to [ci.sh](ci.sh), which accepts a fixed list of operations. Run the offline checks locally with `ZIPCI_PHASE=verify ./ci.sh`.
+
 ## Pin a release
 
 Follow the [ZipCI packaging instructions](https://github.com/vtemian/zipci/tree/main/packaging/launchpad) to prepare and inspect the unsigned source packages. Save the original Debian filenames under one directory with `jammy/`, `noble/` and `resolute/` subdirectories. Each contains the same upstream tarball plus its own Debian tarball, `.dsc`, `_source.buildinfo` and `_source.changes`.

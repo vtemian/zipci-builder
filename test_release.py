@@ -2,6 +2,9 @@
 
 import hashlib
 import json
+import os
+import re
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -44,6 +47,25 @@ def sample(root, revision=1):
             f"Changes:\n   * Package ZipCI {VERSION} from {COMMIT}.\n" +
             sums([dsc, orig, tar, info], extras=" devel optional"))
     return release.inspect(root, VERSION, revision, COMMIT)
+
+
+class WorkflowTest(unittest.TestCase):
+    def test_workflow_only_uses_actions(self):
+        root = Path(__file__).resolve().parent
+        flow = (root / ".github/workflows/release.yml").read_text()
+        self.assertNotRegex(flow, r"(?m)^\s*(?:-\s*)?(?:run|shell)\s*:")
+        expected = ["verify", "install-build", "fetch", "build", "install-sign",
+                    "fetch", "sign", "simulate", "publish"]
+        self.assertEqual(re.findall(r"(?m)^ +phase: ([a-z-]+)$", flow), expected)
+        action = (root / ".github/actions/builder/action.yml").read_text()
+        self.assertEqual(re.findall(r"(?m)^ +run: (.*)$", action), ["./ci.sh"])
+
+    def test_dispatcher_rejects_unknown_phases(self):
+        script = Path(__file__).resolve().with_name("ci.sh")
+        result = subprocess.run([script], env={"PATH": os.defpath, "ZIPCI_PHASE": "unexpected"},
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Unknown builder phase", result.stderr)
 
 
 class ReleaseTest(unittest.TestCase):

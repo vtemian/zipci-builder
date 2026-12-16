@@ -1,0 +1,13 @@
+name: ZipCI builder
+description: Run one predefined packaging phase from the checked-out builder
+inputs:
+  phase:
+    required: true
+    description: Phase defined in ci.sh
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ZIPCI_PHASE: ${{ inputs.phase }}
+      run: ./ci.sh
