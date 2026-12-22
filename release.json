@@ -1,20 +1,20 @@
 {
-  "commit": "d80132271304edc539edc3835f02e33cc7c7ca0a",
+  "commit": "217bd9f9cfde7ad8275822b1e0332a3703a7ffc0",
   "revision": 1,
   "sha256": {
-    "zipci_0.1.2-1~ppa1~ubuntu22.04.debian.tar.xz": "437ef2ff0738eeaec722560a4a545e65116a7b50bad93e57ef4b08e3210f4d50",
-    "zipci_0.1.2-1~ppa1~ubuntu22.04.dsc": "a25dde4f804e7adb297665c542f5a4dd150d0572486a4228cee6966619e85512",
-    "zipci_0.1.2-1~ppa1~ubuntu22.04_source.buildinfo": "858476cce80955486fd8e09f645cd961df4e70f05cad4d185e05ee74e0f9896a",
-    "zipci_0.1.2-1~ppa1~ubuntu22.04_source.changes": "19101a37363462ac0e013b501bd784088201ddb5d4f76ffd737aeadb29e3ccc5",
-    "zipci_0.1.2-1~ppa1~ubuntu24.04.debian.tar.xz": "0b96cb1227272125c775620c708d9ae69973f6e618fdc6f794e574077fa16337",
-    "zipci_0.1.2-1~ppa1~ubuntu24.04.dsc": "d22c5dba2ce4bd4444b27df13018898af09d1fb16f9d2b4d233dff6748bef8c8",
-    "zipci_0.1.2-1~ppa1~ubuntu24.04_source.buildinfo": "28bd8d5220114683ccbc0847c560531f1e0d492ad911d3d4460bb59781a6efb2",
-    "zipci_0.1.2-1~ppa1~ubuntu24.04_source.changes": "4df246c09f688e4788c8e038ae07df44760b9273e7a6b8b7e28d42f3cc42d11d",
-    "zipci_0.1.2-1~ppa1~ubuntu26.04.debian.tar.xz": "cb9cf8d3f286ab613e9290f485e3894a32664d980d899dfbcaa899497eed2c1e",
-    "zipci_0.1.2-1~ppa1~ubuntu26.04.dsc": "726b9298f61c7da43fb48e09b21bfdd1904009f29013c4e65b47470da22e97ed",
-    "zipci_0.1.2-1~ppa1~ubuntu26.04_source.buildinfo": "1ac1cb408b41511adac5067250b34417deb37da2c7793e43cc63294801ad6a49",
-    "zipci_0.1.2-1~ppa1~ubuntu26.04_source.changes": "1ccaccc44dcab150cc05129359009563669eabab0ef19b8a4be797d152d6c693",
-    "zipci_0.1.2.orig.tar.xz": "49d5e5a98282d2ad95f4cc5bf86db90f6fdbb1307c225e81fac502098f13b6da"
+    "zipci_0.2.0-1~ppa1~ubuntu22.04.debian.tar.xz": "c41c9bea111628c79f1b5b7a10070b1afcade96c8ead10def763d240f1c7485f",
+    "zipci_0.2.0-1~ppa1~ubuntu22.04.dsc": "0e816196b1bddcdca01e989baff3caf5907cfd80a7ad36048ed7f696362c9010",
+    "zipci_0.2.0-1~ppa1~ubuntu22.04_source.buildinfo": "c40c0b92f3a768786c3a4b98624bc47cf4a5594d1e8158484001a62067d6019d",
+    "zipci_0.2.0-1~ppa1~ubuntu22.04_source.changes": "277c4b9d00551f63207b03d7fd108d3643a14d09155756dca2ce3d182f69f162",
+    "zipci_0.2.0-1~ppa1~ubuntu24.04.debian.tar.xz": "a0664bc8452a7d374f86877591f44e2d450f8d075742ab186924c6b12af28bcd",
+    "zipci_0.2.0-1~ppa1~ubuntu24.04.dsc": "27f5ae267645c5fe382f494cfd1f93d2c085909df04cf8151f912ad25999350f",
+    "zipci_0.2.0-1~ppa1~ubuntu24.04_source.buildinfo": "9062c0be1c1c8fd09e549039422c51bcfe5e71c8717b3d99c6316d6c1195d6ea",
+    "zipci_0.2.0-1~ppa1~ubuntu24.04_source.changes": "62ca8e4d01275a73f80cc20778e7b952c454e36b1a55989108b8b4f1638594eb",
+    "zipci_0.2.0-1~ppa1~ubuntu26.04.debian.tar.xz": "75075145c0cd055ed9268dddd725cda094fa12984201893952b130bd275fcfa5",
+    "zipci_0.2.0-1~ppa1~ubuntu26.04.dsc": "b6cb286d4df4c0b2670822f0c910e066a00970e8d3e2b425b599fe72c5037412",
+    "zipci_0.2.0-1~ppa1~ubuntu26.04_source.buildinfo": "6da0807e97d45edb1ccf79b5a26891daa6bc695bbb6992be45ec2577554a64d5",
+    "zipci_0.2.0-1~ppa1~ubuntu26.04_source.changes": "7b297024822e807b5c591aa775f1955e32701e60218b8cc6d5d04cac3f385ae0",
+    "zipci_0.2.0.orig.tar.xz": "7c4cf06a0f4460cb7715f3b2cf1898cbfc8bfffe8d3664db7ce3975120975711"
   },
-  "version": "0.1.2"
+  "version": "0.2.0"
 }
